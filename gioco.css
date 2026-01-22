@@ -1,0 +1,94 @@
+* {
+padding: 0;
+margin: 0;
+overflow: hidden;
+}
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f7f7f7;
+font-family: "Courier New", Courier, monospace;
+}
+#game {
+width: 600px;
+height: 200px;
+border-bottom: 2px solid #555;
+position: relative;
+background-color: white;
+}
+
+/* Stile del dinosauro (blocco grigio) */
+#dino {
+width: 60px;
+height: 60px;
+background-image: url("./dino.png");
+background-repeat: no-repeat;
+background-size: contain;
+background-position: bottom center;
+position: absolute;
+bottom: 0;
+left: 50px;
+}
+
+.jump {
+animation: jump 0.5s linear;
+}
+@keyframes jump {
+0% {
+    bottom: 0;
+}
+30% {
+    bottom: 100px;
+}
+70% {
+    bottom: 100px;
+}
+100% {
+    bottom: 0;
+}
+}
+
+/* Stile del cactus (blocco verde) */
+.obstacle {
+position: absolute;
+bottom: 0;
+right: -40px;
+width: 40px;
+height: 60px;
+background-image: url("./cacatus.png");
+background-repeat: no-repeat;
+background-size: contain;
+background-position: bottom center;
+animation-name: move;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+}
+
+@keyframes move {
+0% {
+    right: -20px;
+}
+100% {
+    right: 100%;
+}
+}
+
+#score {
+position: absolute;
+top: 10px;
+right: 10px;
+font-size: 20px;
+color: #555;
+display: none;
+}
+#start-screen {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-size: 18px;
+color: #555;
+text-align: center;
+}
